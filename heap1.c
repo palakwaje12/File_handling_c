@@ -27,6 +27,9 @@ void insertMax()
         //     maxHeap[i] = temp; 
         //     i = parent;
         // }
+        // else
+        //     i=1;
+        
         parent = i / 2; 
         if (maxHeap[parent] >= maxHeap[i]){
             i=1;
@@ -36,8 +39,6 @@ void insertMax()
         maxHeap[i] = temp; 
         i = parent;
           
-        // else
-        //     i=1;
     }
     printf("Inserted into Max Heap.\n");
 }
