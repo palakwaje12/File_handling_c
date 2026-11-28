@@ -152,12 +152,9 @@ void addNode(struct TreeNode **root,int el)   //bcoz this func may need to chang
         *root=newnode;
         return;
     }
-
     struct QueueNode *front=NULL;
     struct QueueNode *rear=NULL;
-
     enqueue(&front,&rear,*root);
-
     while(front!=NULL)
     {
         struct TreeNode *node=dequeue(&front,&rear);
@@ -172,7 +169,6 @@ void addNode(struct TreeNode **root,int el)   //bcoz this func may need to chang
             node->left=newnode;    //if not exists then insert new node
             return;
         }
-
         //check right child--same way
         if(node->right!=NULL)
         {
