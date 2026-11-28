@@ -16,16 +16,13 @@ int vertices = 0;
 struct Node *createNode(int v)
 {
     struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
-
     if (newNode == NULL)
     {
         printf("Memory allocation failed!\n");
         exit(1);
     }
-
     newNode->vertex = v;
     newNode->next = NULL;
-
     return newNode;
 }
 
@@ -40,7 +37,6 @@ int edgeExists(int u, int v)
             return 1;
         temp = temp->next;
     }
-
     return 0;
 }
 
@@ -67,11 +63,9 @@ void removeConnection(int u, int v)
                 head[u - 1] = temp->next;
             else
                 prev->next = temp->next;
-
             free(temp);
             return;
         }
-
         prev = temp;
         temp = temp->next;
     }
@@ -85,10 +79,8 @@ void createVertex()
         printf("Graph is full!\n");
         return;
     }
-
     vertices++;
     head[vertices - 1] = NULL;
-
     printf("Vertex %d added successfully.\n", vertices);
 }
 
@@ -157,22 +149,16 @@ void readGraph()
         printf("No graph exists. All vertices are not connected.\n");
         return;
     }
-
     printf("\nGraph Representation (Adjacency List):\n\n");
-
     for (i = 0; i < vertices; i++)
     {
         printf("%d -> ", i + 1);
-
         temp = head[i];
-
         while (temp != NULL)
         {
             printf("%d", temp->vertex);
-
             if (temp->next != NULL)
                 printf(" -> ");
-
             temp = temp->next;
         }
         printf(" -> NULL\n");
@@ -211,9 +197,7 @@ void BFS()
     {
         current = queue[front++];
         printf("%d ", current);
-
         temp = head[current - 1];
-
         while (temp != NULL)
         {
             if (visited[temp->vertex - 1] == 0)
@@ -221,14 +205,11 @@ void BFS()
                 queue[rear++] = temp->vertex;
                 visited[temp->vertex - 1] = 1;
             }
-
             temp = temp->next;
         }
     }
-
     printf("\n");
 }
-
 
 void DFS_Visit(int v, int visited[])
 {
