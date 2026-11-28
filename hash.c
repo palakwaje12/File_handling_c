@@ -36,7 +36,6 @@ int isNumber(const char *str) {
             return 0;
         str++;
     }
-
     return 1;
 }
 
@@ -118,7 +117,6 @@ int readInput(char str[], int size) {
             ;
         return 0;
     }
-
     return 1;
 }
 
@@ -279,7 +277,6 @@ void update() {
                     printf("Invalid Email!\n");
                     continue;
                 }
-
                 break;
             } while (1);
 
@@ -288,9 +285,7 @@ void update() {
             printf("\nEmail Updated Successfully!\n");
             return;
         }
-
         index = (index + 1) % SIZE;
-
         if (index == start)
             break;
     }
@@ -329,9 +324,7 @@ void deleteRecord() {
             printf("\nRecord Deleted Successfully!\n");
             return;
         }
-
         index = (index + 1) % SIZE;
-
         if (index == start)
             break;
     }
@@ -342,9 +335,7 @@ void deleteRecord() {
 // Display all records
 void display() {
     int found = 0;
-
     printf("\n========== HASHMAP RECORDS ==========\n");
-
     for (int i = 0; i < SIZE; i++) {
         if (table[i].status == 1) {
             printf("\nIndex : %d\n", i);
