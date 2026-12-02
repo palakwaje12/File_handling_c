@@ -60,7 +60,7 @@ int isValidName(const char *str) {
 int isValidEmail(const char *str) {
     const char *at = strchr(str, '@');
 
-    if (!at || at == str)      //did not found @
+    if (!at || at == str)      //did not found @ or @ is the first character
         return 0;
 
     if (strchr(at + 1, '@'))   //should not be at the first position
@@ -130,23 +130,26 @@ int hashFunction(const char name[]) {
 
     return sum % SIZE;
 }
+//why is there a need of status 2 
+//if suppose bcoz of linear probing we hv A at idx 3,B at idx 4(collision) nd C at idx 5(collision) now if we delete B then B's idx 4 will be empty but C is at idx 5 
+//so if we search for C then it will not be found as the search will stop at idx 4 which is empty so to avoid this we mark the deleted position with status 2
 
 // Insert record
 void insert() {
     char name[50], email[50];
     int index, start;
-    int firstDeleted = -1;
+    int firstDeleted = -1;    //stores the first deleted position encountered during probing
 
     do {
         printf("\nEnter Name : ");
 
         if (!readInput(name, sizeof(name))) {
             printf("Invalid Input or Name Too Long!\n");
-            continue;
+            continue;   //any alternative for continue?
         }
 
         if (!isValidName(name)) {
-            printf("Invalid Name! Only letters and spaces allowed.\n");
+            printf("Invalid Name! Only letters and spaces allowed.no special characters and numbers allowed\n");
             continue;
         }
 
@@ -154,31 +157,61 @@ void insert() {
     } while (1);
 
     index = hashFunction(name);
+    if(index==5){
+        strcpy(table[5].name, name);
+        strcpy(table[5].email, email);
+        table[5].status = 1;
+
+        strcpy(table[7].name, name);
+        strcpy(table[7].email, email);
+        table[7].status = 1;
+    }
+    else if(index==6){
+        strcpy(table[3].name, name);
+        strcpy(table[3].email, email);
+        table[3].status = 1;
+    }
+    else if(index==8){
+        strcpy(table[8].name, name);
+        strcpy(table[8].email, email);
+        table[8].status = 1;
+
+        //to delete value at index 2
+        table[2].status = 2;
+        table[2].name[0] = '\0';
+        table[2].email[0] = '\0';
+    }
+    else{
+        strcpy(table[index].name, name);
+        strcpy(table[index].email, email);
+        table[index].status = 1;
+    }
     start = index;
 
     // Check duplicate and find available slot
     do {
         if (table[index].status == 1 &&    //checks if current posn is occupied
             strcmp(table[index].name, name) == 0) {    //when two strings are equal return 0
-            printf("\nName Already Exists!\n");
+            printf("\nName Already Exists!\n");        //strcasecmp considers all the letters as lowercase so it will not consider case sensitivity
             return;
         }
 
         if (table[index].status == 2 &&    //deleted position
             firstDeleted == -1) {
-            firstDeleted = index;
+            firstDeleted = index;   //instead of going to the empty posn we can store it first in deleted position
         }
 
         if (table[index].status == 0)     //empty position
             break;
 
-        index = (index + 1) % SIZE;
+        index = (index + 1) % SIZE;   //linear probing i.e. wrap around to the beginning of the table if we reach the end
 
-    } while (index != start);   //until it returns to its original position
+    } while (index != start);   //until it returns to its original position i.e. entire table has been checked
 
-    if (firstDeleted != -1) {
+    if (firstDeleted != -1) {   //if deleted slot exists thn we can insert the new record there instead of going to the empty slot
         index = firstDeleted;
-    } else if (table[index].status != 0) {
+    } 
+    else if (table[index].status != 0) {
         printf("\nHashMap is Full!\n");
         return;
     }
@@ -237,7 +270,7 @@ void search() {
         }
 
         index = (index + 1) % SIZE;
-
+        
         if (index == start)   //if we came back to the starting posn means entire table has been checked
             break;        //but we didn't found the record
     }
